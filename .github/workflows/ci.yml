@@ -6,7 +6,7 @@ on:
 
 jobs:
   macos_build:
-    runs-on: xcode-27
+    runs-on: macos-latest
 
     steps:
       - name: Checkout source
@@ -97,7 +97,7 @@ jobs:
         shell: powershell
 
   linux_build:
-    runs-on: ubuntu-26.04
+    runs-on: ubuntu-latest
 
     container:
       image: archlinux:latest
