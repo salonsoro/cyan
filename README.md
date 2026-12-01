@@ -72,7 +72,7 @@ See [$identifiers](https://www.open-std.org/jtc1/sc22/wg21/docs/papers/2026/p423
 
 ### GCC `-Wshadow` Compatibility
 
-When `$unreliable` is used, you may have to manually disable GCC shadowing in order for it to work without warnings/errors. `$gcc_ignore_shadowing` and `$gcc_restore_shadowing` are provided to help developers shortcut this.
+When `$unreliable` is used, you may have to manually disable GCC shadowing in order for it to work without warnings/errors.
 
 See [this GCC bug report](https://gcc.gnu.org/bugzilla/show_bug.cgi?id=129149) to know the details and track the state of the bug.
 
