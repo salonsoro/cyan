@@ -8,7 +8,7 @@ foreach(
     PATCH
 )
     file(
-        STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/source/core/version.hpp"
+        STRINGS "${CMAKE_CURRENT_SOURCE_DIR}/source/detail/version.hpp"
         cyan_${level}
         REGEX "^#define CYAN_${level}_VERSION [0-9]+$"
     )
