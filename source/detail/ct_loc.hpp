@@ -1,4 +1,4 @@
-#if cyan_version_major >= 0 && cyan_version_minor >= 1 && cyan_version_patch >= 0
+// Copyright (c) 2026 Samuel Alonso Rodríguez. All rights reserved.
 #ifndef cyan_header_guard_detail_ct_loc
 #define cyan_header_guard_detail_ct_loc
 
@@ -69,5 +69,4 @@ namespace cyan::detail
 
 inline constexpr ::cyan::detail::ct_loc cyan_location_object_private_and_secret_do_not_use;
 
-#endif
 #endif

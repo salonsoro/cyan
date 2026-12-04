@@ -1,4 +1,4 @@
-#if cyan_version_major >= 0 && cyan_version_minor >= 1 && cyan_version_patch >= 0
+// Copyright (c) 2026 Samuel Alonso Rodríguez. All rights reserved.
 #ifndef cyan_header_guard_detail_dollar_ext
 #define cyan_header_guard_detail_dollar_ext
 
@@ -6,5 +6,4 @@
 #pragma clang diagnostic ignored "-Wdollar-in-identifier-extension"
 #endif
 
-#endif
 #endif
