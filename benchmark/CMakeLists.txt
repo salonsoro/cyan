@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Samuel Alonso Rodríguez. All rights reserved.
+
 function(
     cyan_benchmark
     BENCH_SOURCE

@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Samuel Alonso Rodríguez. All rights reserved.
+
 cmake_minimum_required(VERSION 3.30 FATAL_ERROR)
 set(CMAKE_CXX_EXTENSIONS off)
 
