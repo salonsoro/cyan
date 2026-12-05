@@ -202,7 +202,7 @@
       <div class="form-grid two-columns source-grid">
         <div class="field-group">
           <label class="field-label" for="sourceUrl">Source URL</label>
-          <input class="form-control" id="sourceUrl" name="sourceUrl" type="url" placeholder="https://github.com/salonsoro/cyan/blob/main/Source/Core/…">
+          <input class="form-control" id="sourceUrl" name="sourceUrl" type="url" placeholder="https://github.com/salonsoro/cyan/blob/main/source/core/…">
         </div>
         <div class="field-group">
           <label class="field-label" for="testUrl">Test URL</label>
@@ -210,12 +210,12 @@
         </div>
       </div>
       <div class="field-group header-path-editor">
-        <label class="field-label" for="headerPath">Header path <span class="field-hint">relative to Source/</span></label>
+        <label class="field-label" for="headerPath">Header path <span class="field-hint">relative to source/</span></label>
         <div class="header-path-input-row">
           <input class="form-control" id="headerPath" name="headerPath" placeholder="core/no_unique_address.hpp" autocomplete="off" spellcheck="false">
           <button class="button button-quiet" id="deriveHeaderPathButton" type="button">Derive from URL</button>
         </div>
-        <p class="field-help">Detected automatically from GitHub links containing <code>/Source/</code>. You can override the path manually; the source URL remains optional.</p>
+        <p class="field-help">Detected automatically from GitHub links containing <code>/source/</code>. You can override the path manually; the source URL remains optional.</p>
       </div>
       <label class="field-label" for="featureTags">Tags <span class="field-hint">comma separated</span></label>
       <input class="form-control" id="featureTags" name="tags" placeholder="core, layout, portability">

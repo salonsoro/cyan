@@ -287,7 +287,7 @@
 
   // Store paths relative to cyan/source, e.g. core/no_unique_address.hpp.
   // The URL may be a GitHub blob link, a raw.githubusercontent.com URL, or
-  // another HTTP(S) link whose pathname contains a Source/ segment.
+  // another HTTP(S) link whose pathname contains a source/ segment.
   function normalizeHeaderPath(value) {
     const raw = String(value || '').trim().replace(/\\/g, '/');
     if (!raw) return '';
@@ -303,7 +303,7 @@
       const segments = new URL(safe).pathname.split('/').filter(Boolean).map(segment => {
         try { return decodeURIComponent(segment); } catch { return segment; }
       });
-      const sourceIndex = segments.lastIndexOf('Source');
+      const sourceIndex = segments.lastIndexOf('source');
       if (sourceIndex < 0 || sourceIndex === segments.length - 1) return '';
       return normalizeHeaderPath(segments.slice(sourceIndex + 1).join('/'));
     } catch {
@@ -652,7 +652,7 @@
     const headerPath = normalizeHeaderPath(feature.headerPath) || deriveHeaderPath(feature.sourceUrl);
     const headerLocation = headerPath ? `<div class="header-location"><span class="header-location-label">HEADER</span>${source ? `<a class="header-location-path" href="${escapeHTML(source)}" target="_blank" rel="noopener noreferrer" title="Open source header">${escapeHTML(headerPath)}<span aria-hidden="true">↗</span></a>` : `<code class="header-location-path">${escapeHTML(headerPath)}</code>`}</div>` : '';
     const sourceSection = source || tests ? `
-      <section class="content-section" id="sources"><h2><span class="section-index">07</span> Source &amp; tests</h2><div class="source-links">${source ? `<a class="source-link" href="${escapeHTML(source)}" target="_blank" rel="noreferrer">Source header <span>↗</span></a>` : ''}${tests ? `<a class="source-link" href="${escapeHTML(tests)}" target="_blank" rel="noreferrer">Test file <span>↗</span></a>` : ''}</div></section>` : '';
+      <section class="content-section" id="sources"><h2><span class="section-index">07</span> source &amp; tests</h2><div class="source-links">${source ? `<a class="source-link" href="${escapeHTML(source)}" target="_blank" rel="noreferrer">source header <span>↗</span></a>` : ''}${tests ? `<a class="source-link" href="${escapeHTML(tests)}" target="_blank" rel="noreferrer">Test file <span>↗</span></a>` : ''}</div></section>` : '';
     const templateParameters = renderTemplateParameters(feature.templateParameters);
     const functionParameters = isFunctionEntity(feature) ? renderFunctionParameters(feature.parameters, feature.returnType, feature.returnTypeRef, true) : '';
     const aggregateContents = renderAggregateContents(feature);
@@ -1180,7 +1180,7 @@
   $('#deriveHeaderPathButton').addEventListener('click', () => {
     const path = deriveHeaderPath($('#sourceUrl').value);
     if (!path) {
-      showToast('Could not find a /Source/ path in this URL. Enter the header path manually.', true);
+      showToast('Could not find a /source/ path in this URL. Enter the header path manually.', true);
       return;
     }
     $('#headerPath').value = path;

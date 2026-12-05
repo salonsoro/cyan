@@ -1,3 +1,5 @@
+# Copyright (c) 2026 Samuel Alonso Rodríguez. All rights reserved.
+
 add_custom_target(
     CYAN_RUN_TESTS
     COMMAND "${CMAKE_CTEST_COMMAND}"
@@ -60,3 +62,4 @@ function(
 endfunction()
 
 # the tests
+cyan_test("${CMAKE_CURRENT_SOURCE_DIR}/core/safety.cpp")

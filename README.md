@@ -4,6 +4,8 @@ Cyan is a modern C++26 project built around three core principles: **safety, per
 
 Leveraging the latest language features and novel safety mechanisms, Cyan pushes the boundaries of high-performance systems programming, delivering a robust and expressive programming experience without compromising execution speed, correctness, or developer control.
 
+See [Safety](./Safety.md) for more details about the safety mechanisms.
+
 ---
 
 ## Design Philosophy
@@ -122,6 +124,8 @@ cmake --build Build/{Debug|Release} --target CYAN_RUN_BENCHMARKS
 The `doc` folder contains a vanilla JavaScript & HTML5/CSS3 web platform with extensive documentation on all the features.
 
 If something is not documented, it's not meant to be used.
+
+If the documentation page has 0 features, import the JSON API reference at `doc/cyan-api-reference.json`.
 
 ---
 

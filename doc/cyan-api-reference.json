@@ -1,0 +1,564 @@
+{
+  "schemaVersion": 4,
+  "project": {
+    "name": "Cyan",
+    "version": "0.1.0",
+    "subtitle": "C++26 framework"
+  },
+  "categories": [
+    {
+      "id": "core-a5f94454-6e6c-4e3d-a6f9-a349f011500e",
+      "name": "core",
+      "description": "The fundamental features that make Cyan special.",
+      "features": [
+        {
+          "id": "feature-d7560522-0847-4120-a493-5aa3ee88b9f5",
+          "name": "$safety",
+          "summary": "Returns the current safety context at compile-time.",
+          "description": "Gives a compile-time boolean describing the current safety context:\n\n- true -> safe (implicit or explicit)\n- false -> unsafe",
+          "namespace": {
+            "value": "",
+            "description": ""
+          },
+          "introduced": {
+            "value": "0.1.0",
+            "description": ""
+          },
+          "standard": {
+            "value": "C++23",
+            "description": ""
+          },
+          "sourceUrl": "https://github.com/salonsoro/cyan/tree/main/source/core/safety.hpp",
+          "headerPath": "core/safety.hpp",
+          "testUrl": "https://github.com/salonsoro/cyan/tree/main/test/core/safety.cpp",
+          "entityKind": "macro",
+          "scopedEnum": false,
+          "aliasedType": "",
+          "aliasedTypeRef": "",
+          "returnType": "",
+          "returnTypeRef": "",
+          "templateParameters": [],
+          "parameters": [],
+          "members": [],
+          "tags": [
+            "core",
+            "safety"
+          ],
+          "sections": [],
+          "examples": [
+            {
+              "title": "Basic usage",
+              "description": "",
+              "code": "#include \"core/safety.hpp\"\n\nstatic_assert($safety);\n\nvoid ordinary_function()\n{\n    static_assert($safety);\n}\n\nvoid unreliable_function $unreliable()\n{\n    static_assert(not $safety);\n}\n\nvoid explicitly_unsafe()\n{\n    $unsafe\n    {\n        static_assert(not $safety);\n    }\n}"
+            },
+            {
+              "title": "Safety-aware class",
+              "description": "",
+              "code": "#include \"core/safety.hpp\"\n\ntemplate<bool safe>\nstruct safety_aware\n{\n    // remote unsafe method\n    // only discoverable if safe_struct was constructed with safe = false\n    void unsafe_procedure $unreliable()\n    requires(not safe)\n    {}\n\n    // remote safe method\n    // only discoverable if safe_struct was constructed with safe = true\n    void safe_procedure()\n    requires safe\n    {}\n};\n\nint main()\n{\n    safety_aware<$safety> safe;\n\n    // error: unsafe_procedure's constraints are not satisfied and hence it's unusable\n    // $unsafe safe.unsafe_procedure $();\n\n    // good\n    safe.safe_procedure();\n\n    $unsafe\n    {\n        safety_aware<$safety> unsafe;\n        // error: safe_procedure's constraints are not satisfied and hence it's unusable\n        // unsafe.safe_procedure();\n\n        // good\n        unsafe.unsafe_procedure $();\n    }\n}"
+            }
+          ]
+        },
+        {
+          "id": "feature-cdab0c83-21c1-4c13-a1ea-265666fa75e1",
+          "name": "$unreliable",
+          "summary": "Marks functions that require an explicit $unsafe context to call.",
+          "description": "$unreliable is a function annotation that identifies operations whose correctness depends on preconditions, invariants, or guarantees that cannot be established by the function itself. It allows a library to expose operations that require additional care without imposing restrictions on the rest of its API.\n\nFunctions marked with $unreliable require an explicit $unsafe context and a $ (or derivative forms) at the call site, making the programmer's acceptance of responsibility visible in the source code. This creates a clear distinction between operations that can be used freely and those whose correct usage depends on external guarantees or caller-provided assumptions.\n\nIt propagates the unsafe context, so any function marked with $unreliable will be implicitly unsafe.",
+          "namespace": {
+            "value": "",
+            "description": ""
+          },
+          "introduced": {
+            "value": "0.1.0",
+            "description": ""
+          },
+          "standard": {
+            "value": "C++23",
+            "description": ""
+          },
+          "sourceUrl": "https://github.com/salonsoro/cyan/tree/main/source/core/safety.hpp",
+          "headerPath": "core/safety.hpp",
+          "testUrl": "https://github.com/salonsoro/cyan/tree/main/test/core/safety.cpp",
+          "entityKind": "function-like-macro",
+          "scopedEnum": false,
+          "aliasedType": "",
+          "aliasedTypeRef": "",
+          "returnType": "",
+          "returnTypeRef": "",
+          "templateParameters": [],
+          "parameters": [
+            {
+              "id": "parameter-c472cdb0-c3a2-405a-a4ea-b97f3bdc3f4b",
+              "name": "...",
+              "type": "[OPT]",
+              "typeRef": "",
+              "defaultValue": "",
+              "description": "The additional function parameters, if any."
+            }
+          ],
+          "members": [],
+          "tags": [
+            "core",
+            "safety"
+          ],
+          "sections": [],
+          "examples": [
+            {
+              "title": "Usage",
+              "description": "",
+              "code": "#include \"core/safety.hpp\"\n\nvoid unsafe_free_function $unreliable() {}\n\nvoid unsafe_with params $unreliable(int x) {}\n\nvoid unsafe_delegate (void (&delegate) $unreliable()) {}\n\nauto unsafe_lambda = [] $unreliable() {};\n\ntemplate<class Fn, class... Args>\nconcept unsafe_callable = requires $unreliable(Fn&& fn, Args&&... args)\n{\n    static_cast<Fn&&>(fn) $_(static_cast<Args&&>(args)...);\n};\n\nstruct foo\n{\n  foo $unreliable() {}\n\n  void operator() $unreliable() {}\n\n  void operator[] $unreliable() {}\n\n  void unsafe_member_function $unreliable() {}\n};"
+            }
+          ]
+        },
+        {
+          "id": "feature-c8fa70b4-b08b-4f1d-9c49-58cc213519b3",
+          "name": "$unreliable_self",
+          "summary": "Same as $unreliable (see its documentation) but with an additional self parameter to cvref-qualify and name the explicit object parameter.",
+          "description": "",
+          "namespace": {
+            "value": "",
+            "description": ""
+          },
+          "introduced": {
+            "value": "0.1.0",
+            "description": ""
+          },
+          "standard": {
+            "value": "C++23",
+            "description": ""
+          },
+          "sourceUrl": "https://github.com/salonsoro/cyan/tree/main/source/core/safety.hpp",
+          "headerPath": "core/safety.hpp",
+          "testUrl": "https://github.com/salonsoro/cyan/tree/main/test/core/safety.cpp",
+          "entityKind": "function-like-macro",
+          "scopedEnum": false,
+          "aliasedType": "",
+          "aliasedTypeRef": "",
+          "returnType": "",
+          "returnTypeRef": "",
+          "templateParameters": [],
+          "parameters": [
+            {
+              "id": "parameter-99369dbb-0164-487e-98a4-54ec586d63f1",
+              "name": "self",
+              "type": "[OPT]",
+              "typeRef": "",
+              "defaultValue": "",
+              "description": "The cvref-qualification and name of the explicit object parameter, if any."
+            },
+            {
+              "id": "parameter-63d1f0c2-d48c-4bdc-9573-e9486d67660b",
+              "name": "...",
+              "type": "[OPT]",
+              "typeRef": "",
+              "defaultValue": "",
+              "description": "The additional function parameters, if any."
+            }
+          ],
+          "members": [],
+          "tags": [
+            "core",
+            "safety"
+          ],
+          "sections": [],
+          "examples": [
+            {
+              "title": "Usage",
+              "description": "",
+              "code": "#include \"core/safety.hpp\"\n\nstruct foo\n{\n  void operator() $unreliable_self() {}\n\n  void operator[] $unreliable_self() {}\n\n  void unsafe_member_function $unreliable_self() {}\n\n  void unsafe_member_function_with_self_named $unreliable_self(const& self)\n  {\n    self.unsafe_member_function $();\n  }\n};"
+            }
+          ]
+        },
+        {
+          "id": "feature-b404fb8c-e00a-4001-bc42-f5f5e68059d7",
+          "name": "$",
+          "summary": "$ explicitly invokes the $unreliable overload, requiring an unsafe context.",
+          "description": "$ is Cyan's explicit mechanism for invoking potentially unsafe operations. It checks the current safety context and triggers a compile-time assertion if the caller is not inside an $unsafe context. If the context is valid, it forwards the invocation to the corresponding $unreliable overload.\n\nThis introduces the two-way unsafe mechanism by making the transition from ordinary operations to potentially unsafe functionality explicit at the call site. Rather than relying on implicit overload resolution or separate API names, $ provides a consistent way to access potentially unsafe implementations while ensuring that the caller has explicitly acknowledged the safety implications.\n\nIt also preserves the distinction between ordinary and potentially unsafe interfaces, allowing libraries to expose both under the same API name without sacrificing clarity or ergonomics.",
+          "namespace": {
+            "value": "",
+            "description": ""
+          },
+          "introduced": {
+            "value": "0.1.0",
+            "description": ""
+          },
+          "standard": {
+            "value": "C++26",
+            "description": ""
+          },
+          "sourceUrl": "https://github.com/salonsoro/cyan/tree/main/source/core/safety.hpp",
+          "headerPath": "core/safety.hpp",
+          "testUrl": "https://github.com/salonsoro/cyan/tree/main/test/core/safety.cpp",
+          "entityKind": "function-like-macro",
+          "scopedEnum": false,
+          "aliasedType": "",
+          "aliasedTypeRef": "",
+          "returnType": "",
+          "returnTypeRef": "",
+          "templateParameters": [],
+          "parameters": [
+            {
+              "id": "parameter-b916225f-8ebc-467f-872f-a25210fcfcb5",
+              "name": "...",
+              "type": "[OPT]",
+              "typeRef": "",
+              "defaultValue": "",
+              "description": "The additional function-call arguments, if any."
+            }
+          ],
+          "members": [],
+          "tags": [
+            "core",
+            "safety"
+          ],
+          "sections": [],
+          "examples": [
+            {
+              "title": "Usage",
+              "description": "",
+              "code": "#include \"core/safety.hpp\"\n\nvoid unsafe_free_function $unreliable() {}\n\nauto unsafe_lambda = [] $unreliable() {};\n\nstruct foo\n{\n  void unsafe_member_function $unreliable() {}\n};\n\nint main()\n{\n  $unsafe\n  {\n    unsafe_free_function $();\n    unsafe_lambda();\n    foo my_foo;\n    my_foo.unsafe_member_function $();\n  }\n}"
+            }
+          ]
+        },
+        {
+          "id": "feature-a5140e44-7e0b-4ba4-a825-8f5dd8fc2aa8",
+          "name": "$list",
+          "summary": "Same as $ (see its documentation) but for the braced-list initialization form; { }.",
+          "description": "",
+          "namespace": {
+            "value": "",
+            "description": ""
+          },
+          "introduced": {
+            "value": "0.1.0",
+            "description": ""
+          },
+          "standard": {
+            "value": "C++26",
+            "description": ""
+          },
+          "sourceUrl": "https://github.com/salonsoro/cyan/tree/main/source/core/safety.hpp",
+          "headerPath": "core/safety.hpp",
+          "testUrl": "https://github.com/salonsoro/cyan/tree/main/test/core/safety.cpp",
+          "entityKind": "function-like-macro",
+          "scopedEnum": false,
+          "aliasedType": "",
+          "aliasedTypeRef": "",
+          "returnType": "",
+          "returnTypeRef": "",
+          "templateParameters": [],
+          "parameters": [
+            {
+              "id": "parameter-38252d4a-f84f-4c6a-aaa8-1e993c9d86bc",
+              "name": "...",
+              "type": "[OPT]",
+              "typeRef": "",
+              "defaultValue": "",
+              "description": "The additional braced-list arguments, if any."
+            }
+          ],
+          "members": [],
+          "tags": [
+            "core",
+            "safety"
+          ],
+          "sections": [],
+          "examples": [
+            {
+              "title": "Usage",
+              "description": "",
+              "code": "#include \"core/safety.hpp\"\n\nclass foo\n{\n  int m_value;\npublic:\n  foo $unreliable() {}\n\n  foo $unreliable(const int value) noexcept : m_value(value) {}\n};\n\nint main()\n{\n  $unsafe\n  {\n    foo my_foo $list();\n    \n    int value = 67;\n    foo my_other_foo $list(value);\n  }\n}"
+            }
+          ]
+        },
+        {
+          "id": "feature-98ff6e56-3e36-499d-8fe9-d60c24a0285a",
+          "name": "$subscript",
+          "summary": "Same as $ (see its documentation) but for the subscript operator form; [ ].",
+          "description": "",
+          "namespace": {
+            "value": "",
+            "description": ""
+          },
+          "introduced": {
+            "value": "0.1.0",
+            "description": ""
+          },
+          "standard": {
+            "value": "C++26",
+            "description": ""
+          },
+          "sourceUrl": "https://github.com/salonsoro/cyan/tree/main/source/core/safety.hpp",
+          "headerPath": "core/safety.hpp",
+          "testUrl": "https://github.com/salonsoro/cyan/tree/main/test/core/safety.cpp",
+          "entityKind": "function-like-macro",
+          "scopedEnum": false,
+          "aliasedType": "",
+          "aliasedTypeRef": "",
+          "returnType": "",
+          "returnTypeRef": "",
+          "templateParameters": [],
+          "parameters": [
+            {
+              "id": "parameter-fd397156-8c2b-46a2-bb15-a9b116fe4539",
+              "name": "...",
+              "type": "[OPT]",
+              "typeRef": "",
+              "defaultValue": "",
+              "description": "The additional subscript operator arguments, if any."
+            }
+          ],
+          "members": [],
+          "tags": [
+            "core",
+            "safety"
+          ],
+          "sections": [],
+          "examples": [
+            {
+              "title": "Usage",
+              "description": "",
+              "code": "#include \"core/safety.hpp\"\n\nstruct foo\n{\n  void operator[] $unreliable() {}\n\n  void operator[] $unreliable(const int) {}\n};\n\nint main()\n{\n  foo my_foo;\n\n  my_foo $subscript();\n\n  int value = 67;\n  my_foo $subscript(value);\n}"
+            }
+          ]
+        },
+        {
+          "id": "feature-427e8125-e1aa-424b-8ede-77151bdf75a8",
+          "name": "$_",
+          "summary": "Same as $ (see its documentation) but the location metadata works in contexts that are function-less; consteval blocks or compound requirements.",
+          "description": "",
+          "namespace": {
+            "value": "",
+            "description": ""
+          },
+          "introduced": {
+            "value": "0.1.0",
+            "description": ""
+          },
+          "standard": {
+            "value": "C++26",
+            "description": ""
+          },
+          "sourceUrl": "https://github.com/salonsoro/cyan/tree/main/source/core/safety.hpp",
+          "headerPath": "core/safety.hpp",
+          "testUrl": "https://github.com/salonsoro/cyan/tree/main/test/core/safety.cpp",
+          "entityKind": "function-like-macro",
+          "scopedEnum": false,
+          "aliasedType": "",
+          "aliasedTypeRef": "",
+          "returnType": "",
+          "returnTypeRef": "",
+          "templateParameters": [],
+          "parameters": [
+            {
+              "id": "parameter-390e0ef0-ca83-4b40-80cf-7c440d16492f",
+              "name": "...",
+              "type": "[OPT]",
+              "typeRef": "",
+              "defaultValue": "",
+              "description": "The additional function-call arguments, if any."
+            }
+          ],
+          "members": [],
+          "tags": [
+            "core",
+            "safety"
+          ],
+          "sections": [],
+          "examples": [
+            {
+              "title": "Usage",
+              "description": "",
+              "code": "#include \"core/safety.hpp\"\n#include <utility>\n\ntemplate<class Fn, class... Args>\nconcept unsafe_callable = requires $unreliable(Fn&& fn, Args&&... args)\n{\n  std::forward<Fn>(fn) $_(std::forward<Args>(args)...);\n};"
+            }
+          ]
+        },
+        {
+          "id": "feature-c45461e4-399a-46e1-966d-688c3df85a54",
+          "name": "$_list",
+          "summary": "Same as $list (see its documentation) but the location metadata works in contexts that are function-less; consteval blocks.",
+          "description": "",
+          "namespace": {
+            "value": "",
+            "description": ""
+          },
+          "introduced": {
+            "value": "0.1.0",
+            "description": ""
+          },
+          "standard": {
+            "value": "C++26",
+            "description": ""
+          },
+          "sourceUrl": "https://github.com/salonsoro/cyan/tree/main/source/core/safety.hpp",
+          "headerPath": "core/safety.hpp",
+          "testUrl": "https://github.com/salonsoro/cyan/tree/main/test/core/safety.cpp",
+          "entityKind": "function-like-macro",
+          "scopedEnum": false,
+          "aliasedType": "",
+          "aliasedTypeRef": "",
+          "returnType": "",
+          "returnTypeRef": "",
+          "templateParameters": [],
+          "parameters": [
+            {
+              "id": "parameter-002756dc-e91e-46dc-bc59-fb8ce1d96988",
+              "name": "...",
+              "type": "[OPT]",
+              "typeRef": "",
+              "defaultValue": "",
+              "description": "The additional braced-list arguments, if any."
+            }
+          ],
+          "members": [],
+          "tags": [
+            "core",
+            "safety"
+          ],
+          "sections": [],
+          "examples": [
+            {
+              "title": "Usage",
+              "description": "",
+              "code": "#include \"core/safety.hpp\"\n\nstruct foo\n{\n  int value;\n};\n\nconsteval\n{\n  foo my_foo $_list(67);\n}"
+            }
+          ]
+        },
+        {
+          "id": "feature-e4ff03f8-d956-414d-91c5-45bcf917479c",
+          "name": "$_subscript",
+          "summary": "Same as $subscript (see its documentation) but the location metadata works in contexts that are function-less; consteval blocks or compound requirements.",
+          "description": "",
+          "namespace": {
+            "value": "",
+            "description": ""
+          },
+          "introduced": {
+            "value": "0.1.0",
+            "description": ""
+          },
+          "standard": {
+            "value": "C++26",
+            "description": ""
+          },
+          "sourceUrl": "https://github.com/salonsoro/cyan/tree/main/source/core/safety.hpp",
+          "headerPath": "core/safety.hpp",
+          "testUrl": "https://github.com/salonsoro/cyan/tree/main/test/core/safety.cpp",
+          "entityKind": "function-like-macro",
+          "scopedEnum": false,
+          "aliasedType": "",
+          "aliasedTypeRef": "",
+          "returnType": "",
+          "returnTypeRef": "",
+          "templateParameters": [],
+          "parameters": [
+            {
+              "id": "parameter-5ac6f103-b3c2-4de1-a3f1-ab4db40495bb",
+              "name": "...",
+              "type": "[OPT]",
+              "typeRef": "",
+              "defaultValue": "",
+              "description": "The additional subscript operator arguments, if any."
+            }
+          ],
+          "members": [],
+          "tags": [
+            "core",
+            "safety"
+          ],
+          "sections": [],
+          "examples": [
+            {
+              "title": "Usage",
+              "description": "",
+              "code": "#include \"core/safety.hpp\"\n\ntemplate<class Self, class... Args>\nconcept unsafe_accessible = requires $unreliable(Self self, Args&&... args)\n{\n  std::forward<Self>(self) $_subscript(std::forward<Args>(args)...);\n};"
+            }
+          ]
+        },
+        {
+          "id": "feature-9601834e-263b-410c-a5f4-f8ba322108ee",
+          "name": "$unsafe",
+          "summary": "Establishes an unsafe context, explicitly acknowledging responsibility for potentially unsafe operations.",
+          "description": "$unsafe is Cyan's mechanism for explicitly entering an unsafe context. It establishes a scope in which operations requiring an unsafe context, such as calls to $unreliable functions through $, are permitted.\n\nBy requiring programmers to explicitly mark these regions, Cyan makes potentially unsafe operations visible at the call site and distinguishes them from ordinary, safe code.\n\nAn unsafe context does not automatically make every operation unsafe. It simply grants permission to perform operations whose contracts require the caller to accept responsibility for satisfying their preconditions and maintaining the relevant invariants.\n\nThis allows potentially unsafe functionality to remain accessible without weakening the guarantees expected from code outside explicitly marked unsafe regions.",
+          "namespace": {
+            "value": "",
+            "description": ""
+          },
+          "introduced": {
+            "value": "0.1.0",
+            "description": ""
+          },
+          "standard": {
+            "value": "C++23",
+            "description": ""
+          },
+          "sourceUrl": "https://github.com/salonsoro/cyan/tree/main/source/core/safety.hpp",
+          "headerPath": "core/safety.hpp",
+          "testUrl": "https://github.com/salonsoro/cyan/tree/main/test/core/safety.cpp",
+          "entityKind": "macro",
+          "scopedEnum": false,
+          "aliasedType": "",
+          "aliasedTypeRef": "",
+          "returnType": "",
+          "returnTypeRef": "",
+          "templateParameters": [],
+          "parameters": [],
+          "members": [],
+          "tags": [
+            "core",
+            "safety"
+          ],
+          "sections": [],
+          "examples": [
+            {
+              "title": "Usage",
+              "description": "",
+              "code": "#include \"core/safety.hpp\"\n\nvoid unsafe_function $unreliable() {}\n\nint main()\n{\n  $unsafe unsafe_function $();\n\n  $unsafe\n  {\n    unsafe_function $();\n  }\n}"
+            }
+          ]
+        },
+        {
+          "id": "feature-f1927b3b-a1a3-4254-896c-f36f6453681d",
+          "name": "$safe",
+          "summary": "Establishes a safe context, enforcing Cyan's safety restrictions within its scope.",
+          "description": "$safe is Cyan's mechanism for explicitly re-establishing a safe context. It ensures that operations requiring an unsafe context cannot be invoked within its scope.\n\nBy providing an explicit way to establish safe regions, $safe allows programmers to re-enforce safety boundaries even when operating inside an otherwise unsafe context.\n\nThis is particularly useful when implementing functions or code paths that must preserve safety guarantees regardless of the context from which they are invoked.",
+          "namespace": {
+            "value": "",
+            "description": ""
+          },
+          "introduced": {
+            "value": "0.1.0",
+            "description": ""
+          },
+          "standard": {
+            "value": "C++23",
+            "description": ""
+          },
+          "sourceUrl": "https://github.com/salonsoro/cyan/tree/main/source/core/safety.hpp",
+          "headerPath": "core/safety.hpp",
+          "testUrl": "https://github.com/salonsoro/cyan/tree/main/test/core/safety.cpp",
+          "entityKind": "macro",
+          "scopedEnum": false,
+          "aliasedType": "",
+          "aliasedTypeRef": "",
+          "returnType": "",
+          "returnTypeRef": "",
+          "templateParameters": [],
+          "parameters": [],
+          "members": [],
+          "tags": [
+            "core",
+            "safety"
+          ],
+          "sections": [],
+          "examples": [
+            {
+              "title": "Usage",
+              "description": "",
+              "code": "#include \"core/safety.hpp\"\n\nvoid foo() {}\n\nint main()\n{\n  $unsafe\n  {\n    // do very unsafe things...\n\n    // safe context re-entrance\n    $safe\n    {\n      foo();\n    }\n  }\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
