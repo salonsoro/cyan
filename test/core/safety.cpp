@@ -408,7 +408,7 @@ struct array
 {
     int array_[static_cast<unsigned>(size_)];
 
-    std::optional<const int&> operator[](const int index) const
+    std::optional<const int> operator[](const int index) const
     {
         if(index >= 0 and index < size_)
             return array_[index];
@@ -434,7 +434,7 @@ bool test_oob()
 
     const int idx = random_int();
 
-    const std::optional<const int&> my_opt = my_arr[idx];
+    const std::optional<const int> my_opt = my_arr[idx];
 
     if(my_opt.has_value())
     {
@@ -466,7 +466,7 @@ public:
         return *this;
     }
 
-    std::optional<int&> operator*()
+    std::optional<int> operator*()
     {
         if(m_ptr == nullptr)
             return std::nullopt;
@@ -506,7 +506,7 @@ bool test_raw_ptr()
 
     // here i do not know if 'my_ptr' is 'nullptr' or points to 'my_value'
 
-    std::optional<int&> my_opt = *my_ptr;
+    std::optional<int> my_opt = *my_ptr;
 
     if(my_opt.has_value())
     {
