@@ -42,7 +42,10 @@ if(MSVC)
         /Zc:preprocessor
         /Zc:__cplusplus
         /Zc:checkGwOdr
+        /std:c++latest
     )
+else()
+    target_compile_features(cyan INTERFACE cxx_std_26)
 endif()
 
 target_compile_definitions(cyan INTERFACE
@@ -55,7 +58,6 @@ target_compile_definitions(cyan INTERFACE
 )
 
 target_include_directories(cyan INTERFACE "${CMAKE_CURRENT_SOURCE_DIR}/source")
-target_compile_features(cyan INTERFACE cxx_std_26)
 
 if(BUILD_TESTING)
     add_subdirectory(test)

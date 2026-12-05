@@ -406,7 +406,7 @@ template<int size_>
 requires(size_ > 0)
 struct array
 {
-    int array_[size_];
+    int array_[static_cast<unsigned>(size_)];
 
     std::optional<const int&> operator[](const int index) const
     {
