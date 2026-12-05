@@ -1,13 +1,16 @@
 // Copyright (c) 2026 Samuel Alonso Rodríguez. All rights reserved.
 #include "core/safety.hpp"
 
+#if defined(__GNUC__) && !defined(__clang__)
 _Pragma("GCC diagnostic push")
 _Pragma("GCC diagnostic ignored \"-Wshadow\"") // this showcases what needs to be done in GCC
-                                               // fortunately this is only needed with $unreliable_self and $unreliable
+#endif                                         // fortunately this is only needed with $unreliable_self and $unreliable
                                                // hopefully GCC solves this soon
 void test_gcc_shadowing $unreliable()
 {
+    #if defined(__GNUC__) && !defined(__clang__)
     _Pragma("GCC diagnostic pop")
+    #endif
 }
 
 #if defined(__GNUC__) && !defined(__clang__)
