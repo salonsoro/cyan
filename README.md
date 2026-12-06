@@ -8,6 +8,14 @@ See [Safety](./Safety.md) for more details about the safety mechanisms.
 
 ---
 
+## AI Assistance
+
+AI tools were used throughout the development of Cyan as an auxiliary resource.
+
+All of the implementation remain the responsibility of the author. AI-generated content went mostly to the logo and the documentation platform. AI-generated suggestions were used for the development of the markdown documents in order to make the writing more formal and appealing to a general public. All of the AI-generated content or suggestions were carefully reviewed by the author to maintain a cohesive ecosystem.
+
+---
+
 ## Design Philosophy
 
 ### Safety
@@ -94,6 +102,8 @@ To integrate Cyan into your project, do the following:
 ```cmake
 target_link_libraries(your_target PRIVATE Cyan::Cyan)
 ```
+
+Now you can include Cyan as an standalone header in `source/single-header/cyan.hpp`, or use the independent headers properly distribute among `source`.
 
 Then, to build with the tests enabled, invoke CMake in the following way:
 
