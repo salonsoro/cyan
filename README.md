@@ -131,11 +131,13 @@ cmake --build Build/{Debug|Release} --target CYAN_RUN_BENCHMARKS
 
 ## Documentation
 
-The `doc` folder contains a vanilla JavaScript & HTML5/CSS3 web platform with extensive documentation on all the features.
+If online, visit the following website: https://salonsoro.github.io/cyan/.
+
+Otherwise, the `docs` folder contains a vanilla JavaScript & HTML5/CSS3 web platform with extensive documentation on all the features.
 
 If something is not documented, it's not meant to be used.
 
-If the documentation page has 0 features, import the JSON API reference at `doc/cyan-api-reference.json`.
+If the documentation page has 0 features, import the JSON API reference at `docs/cyan-api-reference.json`.
 
 ---
 
