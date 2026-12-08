@@ -1269,7 +1269,7 @@
 })();
 
 async function loadDefaultApiReference(onLoad) {
-    const url = new URL("./cyan-api-reference.json", document.baseURI);
+    const url = new URL("cyan-api-reference.json", document.baseURI);
 
     const response = await fetch(url, {
         headers: {
