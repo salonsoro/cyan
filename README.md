@@ -4,7 +4,7 @@ Cyan is a modern C++26 project built around three core principles: **safety, per
 
 Leveraging the latest language features and novel safety mechanisms, Cyan pushes the boundaries of high-performance systems programming, delivering a robust and expressive programming experience without compromising execution speed, correctness, or developer control.
 
-See [Safety](./Safety.md) for more details about the safety mechanisms.
+See [Safety](./Safety.md) for more details about how to use the safety mechanisms, and [Safety's mechanism](./SafetyUnderlying.md) to know about its underlying mechanism.
 
 ---
 
